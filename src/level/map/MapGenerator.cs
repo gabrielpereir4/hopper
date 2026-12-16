@@ -30,7 +30,7 @@ public class MapGenerator {
 			for (int y = 0; y < mapData.Height; y++){
 				if (x == 0 && y == 0){
 					mapData.SetTile(x, y, generateSpawn());
-				} else if (x == mapData.Width - 1 && y == mapData.Height - 1){
+				} else if (x == mapData.Width - 5 && y == mapData.Height - 1){
 					mapData.SetTile(x, y, generateGoal());
 				} else {
 					mapData.SetTile(x, y, generateTile());
@@ -38,7 +38,7 @@ public class MapGenerator {
 			}
 		}
 	}
-	
+	// TODO: make it generate a tile RNG based
 	private TileType generateTile(){
 		return TileType.Transposable;
 	}

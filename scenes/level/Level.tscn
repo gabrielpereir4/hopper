@@ -1,5 +1,10 @@
 [gd_scene format=3 uid="uid://byotn26h1bfti"]
 
-[node name="Level" type="Node2D" unique_id=33287869]
+[ext_resource type="Script" uid="uid://iv36muktd3qt" path="res://src/level/map/MapRenderer.cs" id="1_751o5"]
+[ext_resource type="Script" uid="uid://b7q3pf20sflfl" path="res://src/level/Level.cs" id="1_cne4c"]
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2137526649]
+[node name="Level" type="Node2D" unique_id=33287869]
+script = ExtResource("1_cne4c")
+
+[node name="MapRenderer" type="Node2D" parent="." unique_id=175669143]
+script = ExtResource("1_751o5")
