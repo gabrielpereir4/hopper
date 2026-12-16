@@ -1,5 +1,9 @@
 using Godot;
 
+/**
+* A logical container for the map tiles. Encapsulates its size;
+* spawn, goal, and etc.
+*/
 public class MapData
 {
 	private readonly TileType[,] _tiles;
@@ -27,7 +31,8 @@ public class MapData
 	{
 		if (!IsInside(pos)) return false;
 
+		// All other tiles are transposable, even dangers.
 		TileType tile = _tiles[pos.X, pos.Y];
-		return tile == TileType.Transposable || tile == TileType.Spawn || tile == TileType.Goal;
+		return tile != TileType.Intransposable;
 	}
 }
