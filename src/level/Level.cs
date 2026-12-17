@@ -44,7 +44,7 @@ public partial class Level : Node2D
         // Move up.
         newPosition += new Vector2I(0, -1);
     }
-	if (mapData.IsPositionValid(newPosition))
+	if (player.GridPosition != newPosition && mapData.IsPositionValid(newPosition))
 	{
 		player.SetGridPosition(newPosition);
 	}
