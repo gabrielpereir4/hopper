@@ -29,25 +29,27 @@ public class MapGenerator {
 		for (int x = 0; x < mapData.Width; x++){
 			for (int y = 0; y < mapData.Height; y++){
 				if (x == 0 && y == 0){
-					mapData.SetTile(x, y, generateSpawn());
+					mapData.SetTile(x, y, GenerateSpawn());
+					mapData.StartPosition = new Vector2I(x, y);
 				} else if (x == mapData.Width - 5 && y == mapData.Height - 1){
-					mapData.SetTile(x, y, generateGoal());
+					mapData.SetTile(x, y, GenerateGoal());
+					mapData.ExitPosition = new Vector2I(x, y);
 				} else {
-					mapData.SetTile(x, y, generateTile());
+					mapData.SetTile(x, y, GenerateTile());
 				}
 			}
 		}
 	}
 	// TODO: make it generate a tile RNG based
-	private TileType generateTile(){
+	private TileType GenerateTile(){
 		return TileType.Transposable;
 	}
 	
-	private TileType generateSpawn(){
+	private TileType GenerateSpawn(){
 		return TileType.Spawn;
 	}
 	
-	private TileType generateGoal(){
+	private TileType GenerateGoal(){
 		return TileType.Goal;
 	}
 	

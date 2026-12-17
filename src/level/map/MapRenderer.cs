@@ -11,7 +11,7 @@ public partial class MapRenderer : Node2D{
 		this.mapData = mapData;
 		Vector2 mapSize = new(mapData.Width * CellSize, mapData.Height * CellSize);
 		// Takes the viewport and centralizes it.
-		if (mapSize < GetViewportRect().Size)
+		if (mapSize.X < GetViewportRect().Size.X && mapSize.Y < GetViewportRect().Size.Y)
 		{
 			this.Position = (GetViewportRect().Size - mapSize) / 2.0f;
 		}
