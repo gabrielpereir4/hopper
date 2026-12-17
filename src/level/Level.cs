@@ -6,10 +6,12 @@ public partial class Level : Node2D
 	private MapData mapData;
 	private MapRenderer mapRenderer;
 	private Player player;
+    private Stopwatch stopwatch;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+        stopwatch = new Stopwatch();
 		mapRenderer = GetNode<MapRenderer>("MapRenderer");
 		mapData = new MapData(10, 10);
 		// TODO add seed support
@@ -26,8 +28,8 @@ public partial class Level : Node2D
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		Vector2I newPosition = player.GridPosition;
-		if (Input.IsActionJustPressed("ui_right"))
+    Vector2I newPosition = player.GridPosition;
+    if (Input.IsActionJustPressed("ui_right"))
     {
         // Move right.
         newPosition += new Vector2I(1, 0);
@@ -46,6 +48,12 @@ public partial class Level : Node2D
     }
 	if (player.GridPosition != newPosition && mapData.IsPositionValid(newPosition))
 	{
+        Vector2I oldPosition = player.GridPosition;
+        // Start the stopwatch if the player is moving from the start position.
+        if (oldPosition == mapData.StartPosition)
+            {
+                stopwatch.Start();
+            }
 		player.SetGridPosition(newPosition);
 	}
 	}
@@ -58,6 +66,9 @@ public partial class Level : Node2D
     {
         case TileType.Goal:
             GD.Print("Goal alcançado!");
+            double elapsedTime = stopwatch.Stop();
+            GD.Print("Tempo decorrido: " + elapsedTime);
+            stopwatch.Reset();
             // parar timer e finalizar partida
 			player.SetGridPosition(mapData.StartPosition);
             break;
