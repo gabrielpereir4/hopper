@@ -27,6 +27,9 @@ public class MapData
 	public bool IsInside(Vector2I pos)
 		=> pos.X >= 0 && pos.Y >= 0 && pos.X < Width && pos.Y < Height;
 
+	public bool IsPositionValid(Vector2I pos)
+		=> IsInside(pos) && IsWalkable(pos);
+
 	public bool IsWalkable(Vector2I pos)
 	{
 		if (!IsInside(pos)) return false;

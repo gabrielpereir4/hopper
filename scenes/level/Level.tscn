@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" uid="uid://iv36muktd3qt" path="res://src/level/map/MapRenderer.cs" id="1_751o5"]
 [ext_resource type="Script" uid="uid://b7q3pf20sflfl" path="res://src/level/Level.cs" id="1_cne4c"]
+[ext_resource type="PackedScene" uid="uid://be43ca0q2y6dq" path="res://scenes/player/Player.tscn" id="3_l1x8v"]
 
 [node name="Level" type="Node2D" unique_id=33287869]
 script = ExtResource("1_cne4c")
 
 [node name="MapRenderer" type="Node2D" parent="." unique_id=175669143]
 script = ExtResource("1_751o5")
+
+[node name="Player" parent="MapRenderer" unique_id=1960784609 instance=ExtResource("3_l1x8v")]
