@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://cxlybeqxylrk4"]
+
+[ext_resource type="Script" uid="uid://b865nidwiftem" path="res://src/ui/MainMenu.cs" id="1_vjtqc"]
+
+[node name="MainMenu" type="Control" unique_id=1170199316]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vjtqc")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1703769818]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.7294118, 0.7529412, 1, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1480827639]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 35
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer" unique_id=437365106]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 50
+text = "hopper"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=754348939]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/outline_size = 0
+theme_override_constants/h_separation = 4
+theme_override_font_sizes/font_size = 35
+text = "Start"
+
+[node name="ConfigButton" type="Button" parent="VBoxContainer" unique_id=1850270164]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/outline_size = 0
+theme_override_constants/h_separation = 4
+theme_override_font_sizes/font_size = 35
+text = "Config
+"

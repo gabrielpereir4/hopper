@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://be43ca0q2y6dq" path="res://scenes/player/Player.tscn" id="3_l1x8v"]
 
 [node name="Level" type="Node2D" unique_id=33287869]
+position = Vector2(5, 1)
 script = ExtResource("1_cne4c")
 
 [node name="MapRenderer" type="Node2D" parent="." unique_id=175669143]
