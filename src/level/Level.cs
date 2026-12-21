@@ -34,6 +34,11 @@ public partial class Level : Node2D
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+    if (Input.IsActionJustPressed("ui_text_clear_carets_and_selection"))
+    {
+        GetTree().ChangeSceneToFile("res://scenes/ui/MainMenu.tscn");
+        return;
+    }
     stopwatchLabel.Text = FormatTime(stopwatch.TotalSeconds);
     Vector2I newPosition = player.GridPosition;
     if (Input.IsActionJustPressed("ui_right"))
