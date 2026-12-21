@@ -7,12 +7,18 @@ public partial class Level : Node2D
 	private MapRenderer mapRenderer;
 	private Player player;
     private Stopwatch stopwatch;
+    private Label stopwatchLabel;
+    private Label resultLabel;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+        // TODO organize node retrieval and initialization
         stopwatch = new Stopwatch();
 		mapRenderer = GetNode<MapRenderer>("MapRenderer");
+        stopwatchLabel = GetNode<Label>("CanvasLayer/MarginContainer/StopwatchLabel");
+        stopwatchLabel.Text = "0.0";
+        resultLabel = GetNode<Label>("CanvasLayer/MarginContainer/ResultLabel");
 		mapData = new MapData(10, 10);
 		// TODO add seed support
 		MapGenerator mapGenerator = new MapGenerator();
@@ -28,8 +34,7 @@ public partial class Level : Node2D
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-    if (Input.IsActionJustPressed("ui_text_clear_carets_and_selection"))
-        GetTree().ChangeSceneToFile("res://scenes/ui/MainMenu.tscn");
+    stopwatchLabel.Text = FormatTime(stopwatch.TotalSeconds);
     Vector2I newPosition = player.GridPosition;
     if (Input.IsActionJustPressed("ui_right"))
     {
@@ -60,6 +65,15 @@ public partial class Level : Node2D
 	}
 	}
 
+    private string FormatTime(double seconds)
+    {
+        // TODO: organize formatting and locale for minutes and seconds if needed
+        int minutes = (int)(seconds / 60);
+        double remainingSeconds = seconds % 60;
+
+        return $"{minutes:00}:{remainingSeconds:00.00}";
+    }
+
 	private void OnPlayerMoved(Vector2I position)
 {
     TileType type = mapData.GetTile(position.X, position.Y);
@@ -70,6 +84,7 @@ public partial class Level : Node2D
             GD.Print("Goal alcançado!");
             double elapsedTime = stopwatch.Stop();
             GD.Print("Tempo decorrido: " + elapsedTime);
+            resultLabel.Text = "Your result was " + FormatTime(elapsedTime);
             stopwatch.Reset();
             // parar timer e finalizar partida
 			player.SetGridPosition(mapData.StartPosition);

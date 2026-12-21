@@ -35,4 +35,17 @@ public class Stopwatch
         elapsedTime = 0;
         isRunning = false;
     }
+
+    public double TotalSeconds
+    {
+        get
+        {
+            if (isRunning)
+            {
+                return (elapsedTime + Time.GetTicksMsec() - startedAt) / 1000.0;
+            }
+            // If it is not running, just return the elapsed time so far.
+            return elapsedTime / 1000.0;
+        }
+    }
 }
