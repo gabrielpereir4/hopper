@@ -73,8 +73,9 @@ public partial class Level : Node2D
     private string FormatTime(double seconds)
     {
         // TODO: organize formatting and locale for minutes and seconds if needed
-        int minutes = (int)(seconds / 60);
-        double remainingSeconds = seconds % 60;
+        long totalCentiseconds = (long)Math.Round(seconds * 100);
+        long minutes = totalCentiseconds / 6000;
+        double remainingSeconds = (totalCentiseconds % 6000) / 100.0;
 
         return $"{minutes:00}:{remainingSeconds:00.00}";
     }
