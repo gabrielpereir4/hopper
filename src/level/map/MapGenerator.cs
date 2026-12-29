@@ -35,7 +35,11 @@ public class MapGenerator {
 					mapData.SetTile(x, y, GenerateGoal());
 					mapData.ExitPosition = new Vector2I(x, y);
 				} else {
-					mapData.SetTile(x, y, GenerateTile());
+					if (rng.Next(4) == 0) {
+						mapData.SetTile(x, y, GenerateDanger());
+					} else {
+						mapData.SetTile(x, y, GenerateTile());
+					}
 				}
 			}
 		}
@@ -43,6 +47,10 @@ public class MapGenerator {
 	// TODO: make it generate a tile RNG based
 	private TileType GenerateTile(){
 		return TileType.Transposable;
+	}
+
+	private TileType GenerateDanger(){
+		return TileType.Danger;
 	}
 	
 	private TileType GenerateSpawn(){
