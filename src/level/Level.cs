@@ -12,6 +12,9 @@ public partial class Level : Node2D
 	private Stopwatch stopwatch;
 	private Label stopwatchLabel;
 	private Label resultLabel;
+	private Label dangerLabel;
+	// Looks like the Tween class is used for animating the danger message fade out.
+	private Tween dangerMessageTween;
 
 	public override void _Ready()
 	{
@@ -19,6 +22,8 @@ public partial class Level : Node2D
 		player = GetNode<Player>("MapRenderer/Player");
 		stopwatchLabel = GetNode<Label>("CanvasLayer/MarginContainer/VBoxContainer/StopwatchLabel");
 		resultLabel = GetNode<Label>("CanvasLayer/MarginContainer/VBoxContainer/ResultLabel");
+		dangerLabel = GetNode<Label>("CanvasLayer/MarginContainer/VBoxContainer/DangerLabel");
+		dangerLabel.Modulate = new Color(1, 1, 1, 0);
 
 		stopwatch = new Stopwatch();
 		stopwatchLabel.Text = FormatTime(stopwatch.TotalSeconds);
@@ -91,8 +96,20 @@ public partial class Level : Node2D
 
 			case TileType.Danger:
 				GD.Print("Perigo!");
-				// aplicar penalidade
+				ShowDangerMessage();
+				player.SetGridPosition(mapData.StartPosition);
 				break;
 		}
+	}
+
+	private void ShowDangerMessage()
+	{
+		dangerMessageTween?.Kill();
+		dangerLabel.Text = "You've hit a dangerous tile...";
+		dangerLabel.Modulate = Colors.White;
+
+		dangerMessageTween = CreateTween();
+		dangerMessageTween.TweenInterval(1.5);
+		dangerMessageTween.TweenProperty(dangerLabel, "modulate:a", 0.0f, 0.5);
 	}
 }
